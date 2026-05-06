@@ -1,0 +1,23 @@
+# Render deployment configuration
+# One Web Service serves both the API (/api) and the React frontend (/)
+# Docs: https://render.com/docs/infrastructure-as-code
+
+services:
+  - type: web
+    name: dokmart
+    runtime: node
+    buildCommand: ./scripts/render-build.sh
+    startCommand: node --enable-source-maps artifacts/api-server/dist/index.mjs
+    healthCheckPath: /api/healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        generateValue: false
+        # Render injects PORT automatically — do not set a fixed value here
+      - key: DATABASE_URL
+        sync: false   # set manually in the Render dashboard
+      - key: SESSION_SECRET
+        sync: false   # set manually in the Render dashboard
+      - key: APP_URL
+        sync: false   # optional — set to your Render service URL for email links

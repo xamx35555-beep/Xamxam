@@ -58,6 +58,15 @@ Marketplace de documents éducatifs sénégalais — annales, fiches de révisio
 - `levels` and `categories` have UNIQUE constraint on `slug` — duplicate slug → 409 JSON error (not 500 HTML).
 - Global Express error handler in `app.ts` ensures all unhandled errors return JSON, not HTML.
 
+## Render Deployment
+
+- Single Web Service (not static): serves API at `/api` + React SPA at `/` from Express
+- Build command: `./scripts/render-build.sh`
+- Start command: `node --enable-source-maps artifacts/api-server/dist/index.mjs`
+- Health check: `/api/healthz`
+- Required env vars on Render dashboard: `DATABASE_URL`, `SESSION_SECRET`, optionally `APP_URL`
+- `render.yaml` documents the full service config
+
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
