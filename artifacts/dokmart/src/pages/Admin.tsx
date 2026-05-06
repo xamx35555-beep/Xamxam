@@ -197,7 +197,8 @@ function AddDocumentForm({
     } catch (err: unknown) {
       const e = err as any;
       const apiMsg: string = e?.data?.error ?? e?.message ?? "";
-      const display = apiMsg && apiMsg.length < 120 ? apiMsg : "Erreur lors de la création";
+      console.error("[CreateDoc] erreur:", e);
+      const display = apiMsg ? (apiMsg.length <= 150 ? apiMsg : apiMsg.slice(0, 147) + "…") : "Erreur lors de la création";
       toast({ title: display, variant: "destructive" });
     } finally {
       setUploading(false);

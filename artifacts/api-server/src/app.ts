@@ -38,8 +38,13 @@ app.use("/api", router);
 // Global JSON error handler — must be 4-argument to be treated as error middleware
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   const status = (err as any)?.status ?? (err as any)?.statusCode ?? 500;
-  const message = (err as any)?.message ?? "Internal server error";
+  const rawMessage: string = (err as any)?.message ?? "Internal server error";
   logger.error({ err }, "Unhandled error");
+  // In production, hide raw DB/internal messages; in dev, show them truncated
+  const isDbError = rawMessage.startsWith("Failed query") || rawMessage.includes("relation") || rawMessage.includes("column");
+  const message = process.env.NODE_ENV === "production" && isDbError
+    ? "Erreur interne du serveur. Vérifiez la configuration de la base de données."
+    : rawMessage.length > 200 ? rawMessage.slice(0, 200) + "…" : rawMessage;
   res.status(status).json({ error: message });
 });
 

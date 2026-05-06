@@ -18,4 +18,7 @@ echo "==> Building API server..."
 NODE_ENV=production \
   pnpm --filter @workspace/api-server run build
 
+echo "==> Applying database schema (push)..."
+pnpm --filter @workspace/db run push-force
+
 echo "==> Build complete."
