@@ -1,4 +1,4 @@
-import express, { type Express } from "express";
+import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import path from "path";
@@ -34,6 +34,14 @@ const uploadDir = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 app.use("/api/uploads", express.static(uploadDir));
 
 app.use("/api", router);
+
+// Global JSON error handler — must be 4-argument to be treated as error middleware
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  const status = (err as any)?.status ?? (err as any)?.statusCode ?? 500;
+  const message = (err as any)?.message ?? "Internal server error";
+  logger.error({ err }, "Unhandled error");
+  res.status(status).json({ error: message });
+});
 
 if (process.env.NODE_ENV === "production") {
   // __dirname is defined by the esbuild banner — resolves to artifacts/api-server/dist

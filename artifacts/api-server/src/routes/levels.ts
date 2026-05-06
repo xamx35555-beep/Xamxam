@@ -31,16 +31,36 @@ router.post("/levels", async (req, res): Promise<void> => {
     return;
   }
 
-  const [level] = await db
-    .insert(levelsTable)
-    .values({
-      name: parsed.data.name,
-      slug: parsed.data.slug,
-      group: parsed.data.group ?? null,
-      description: parsed.data.description ?? null,
-      sortOrder: parsed.data.sortOrder ?? 0,
-    })
-    .returning();
+  let level: typeof levelsTable.$inferSelect | undefined;
+  try {
+    const rows = await db
+      .insert(levelsTable)
+      .values({
+        name: parsed.data.name,
+        slug: parsed.data.slug,
+        group: parsed.data.group ?? null,
+        description: parsed.data.description ?? null,
+        sortOrder: parsed.data.sortOrder ?? 0,
+      })
+      .returning();
+    level = rows[0];
+  } catch (err: unknown) {
+    const code = (err as any)?.code ?? "";
+    const cause = (err as any)?.cause;
+    const causeCode = (cause as any)?.code ?? "";
+    const isUnique = code === "23505" || causeCode === "23505" || code === "SQLITE_CONSTRAINT_UNIQUE";
+    if (isUnique) {
+      res.status(409).json({ error: `Un niveau avec le slug "${parsed.data.slug}" existe déjà.` });
+    } else {
+      res.status(500).json({ error: "Impossible de créer le niveau. Vérifiez vos données." });
+    }
+    return;
+  }
+
+  if (!level) {
+    res.status(500).json({ error: "Échec de l'insertion du niveau." });
+    return;
+  }
 
   res.status(201).json({ ...level, documentCount: 0, group: level.group ?? null, description: level.description ?? null });
 });

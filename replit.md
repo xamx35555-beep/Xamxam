@@ -55,6 +55,8 @@ Marketplace de documents éducatifs sénégalais — annales, fiches de révisio
 - After adding DB columns, run `pnpm --filter @workspace/db run push`.
 - After editing `openapi.yaml`, run `pnpm --filter @workspace/api-spec run codegen`.
 - API server bundles to `dist/index.mjs`; run `pnpm run build` before `pnpm run start`.
+- `levels` and `categories` have UNIQUE constraint on `slug` — duplicate slug → 409 JSON error (not 500 HTML).
+- Global Express error handler in `app.ts` ensures all unhandled errors return JSON, not HTML.
 
 ## Pointers
 

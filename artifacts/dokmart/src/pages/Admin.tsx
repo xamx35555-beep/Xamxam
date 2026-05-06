@@ -194,8 +194,11 @@ function AddDocumentForm({
       setSuccess({ id: Date.now(), title: data.title });
       form.reset();
       setPendingFiles([]);
-    } catch {
-      toast({ title: "Erreur lors de la création", variant: "destructive" });
+    } catch (err: unknown) {
+      const e = err as any;
+      const apiMsg: string = e?.data?.error ?? e?.message ?? "";
+      const display = apiMsg && apiMsg.length < 120 ? apiMsg : "Erreur lors de la création";
+      toast({ title: display, variant: "destructive" });
     } finally {
       setUploading(false);
       setUploadProgress("");
@@ -269,9 +272,10 @@ function AddDocumentForm({
                 <FormField control={form.control} name="semester" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Semestre</FormLabel>
-                    <Select value={field.value ?? ""} onValueChange={field.onChange}>
+                    <Select value={field.value ?? ""} onValueChange={(v) => field.onChange(v === "__none" ? "" : v)}>
                       <FormControl><SelectTrigger><SelectValue placeholder="Optionnel" /></SelectTrigger></FormControl>
                       <SelectContent>
+                        <SelectItem value="__none">— Aucun —</SelectItem>
                         {SEMESTERS.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
@@ -552,7 +556,7 @@ export default function Admin() {
             queryClient.invalidateQueries({ queryKey: getGetAdminStatsQueryKey() });
             resolve();
           },
-          onError: () => { reject(new Error("Erreur création")); },
+          onError: (error: unknown) => { reject(error); },
         }
       );
     });
@@ -574,7 +578,7 @@ export default function Admin() {
       { data: { name: data.name, slug: data.slug, description: data.description || null } },
       {
         onSuccess: () => { toast({ title: "Catégorie créée !" }); queryClient.invalidateQueries({ queryKey: getListCategoriesQueryKey() }); catForm.reset(); setShowCatForm(false); },
-        onError: () => toast({ title: "Erreur", variant: "destructive" }),
+        onError: (err: unknown) => { const e = err as any; const msg = e?.data?.error ?? e?.message ?? "Erreur lors de la création"; toast({ title: msg.length < 120 ? msg : "Erreur lors de la création", variant: "destructive" }); },
       }
     );
   };
@@ -584,7 +588,7 @@ export default function Admin() {
       { data: { name: data.name, slug: data.slug, group: data.group || null, description: data.description || null, sortOrder: data.sortOrder ?? 0 } },
       {
         onSuccess: () => { toast({ title: "Niveau créé !" }); queryClient.invalidateQueries({ queryKey: getListLevelsQueryKey() }); levelForm.reset(); setShowLevelForm(false); },
-        onError: () => toast({ title: "Erreur lors de la création", variant: "destructive" }),
+        onError: (err: unknown) => { const e = err as any; const msg = e?.data?.error ?? e?.message ?? "Erreur lors de la création"; toast({ title: msg.length < 120 ? msg : "Erreur lors de la création", variant: "destructive" }); },
       }
     );
   };

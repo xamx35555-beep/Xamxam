@@ -29,14 +29,34 @@ router.post("/categories", async (req, res): Promise<void> => {
     return;
   }
 
-  const [cat] = await db
-    .insert(categoriesTable)
-    .values({
-      name: parsed.data.name,
-      slug: parsed.data.slug,
-      description: parsed.data.description ?? null,
-    })
-    .returning();
+  let cat: typeof categoriesTable.$inferSelect | undefined;
+  try {
+    const rows = await db
+      .insert(categoriesTable)
+      .values({
+        name: parsed.data.name,
+        slug: parsed.data.slug,
+        description: parsed.data.description ?? null,
+      })
+      .returning();
+    cat = rows[0];
+  } catch (err: unknown) {
+    const code = (err as any)?.code ?? "";
+    const cause = (err as any)?.cause;
+    const causeCode = (cause as any)?.code ?? "";
+    const isUnique = code === "23505" || causeCode === "23505" || code === "SQLITE_CONSTRAINT_UNIQUE";
+    if (isUnique) {
+      res.status(409).json({ error: `Une catégorie avec le slug "${parsed.data.slug}" existe déjà.` });
+    } else {
+      res.status(500).json({ error: "Impossible de créer la catégorie. Vérifiez vos données." });
+    }
+    return;
+  }
+
+  if (!cat) {
+    res.status(500).json({ error: "Échec de l'insertion de la catégorie." });
+    return;
+  }
 
   res.status(201).json({ ...cat, documentCount: 0, description: cat.description ?? null });
 });

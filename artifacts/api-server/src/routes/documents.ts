@@ -85,11 +85,11 @@ router.post("/documents/admin/create", async (req, res): Promise<void> => {
 
   const [doc] = await db.insert(documentsTable).values({
     title: parsed.data.title,
-    description: parsed.data.description,
+    description: parsed.data.description || "Document académique",
     subject: parsed.data.subject,
     level: parsed.data.level,
-    semester: parsed.data.semester ?? null,
-    docType: parsed.data.docType ?? null,
+    semester: parsed.data.semester || null,
+    docType: parsed.data.docType || null,
     categoryId: parsed.data.categoryId ?? null,
     price: parsed.data.price,
     previewUrl: parsed.data.previewUrl ?? null,
@@ -97,6 +97,11 @@ router.post("/documents/admin/create", async (req, res): Promise<void> => {
     isFeatured: parsed.data.isFeatured ?? false,
     pageCount: parsed.data.pageCount ?? null,
   }).returning();
+
+  if (!doc) {
+    res.status(500).json({ error: "Échec de l'insertion en base de données" });
+    return;
+  }
 
   const categoryName = doc.categoryId
     ? (await db.select().from(categoriesTable).where(eq(categoriesTable.id, doc.categoryId)).limit(1))[0]?.name ?? null
