@@ -430,7 +430,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Avis vérifiés</p>
           <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>Ce que disent nos clients</h2>
-          <p className="text-muted-foreground mt-3">Plus de 15 000 Sénégalais font confiance à XamXam chaque année.</p>
+          <p className="text-muted-foreground mt-3">Plus de 15 000 Sénégalais font confiance à Teranga chaque année.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {TESTIMONIALS.map((t) => <TestimonialCard key={t.name} t={t} />)}
@@ -452,7 +452,7 @@ export default function Home() {
             <div>
               <p className="text-secondary font-bold text-sm uppercase tracking-wider mb-3">Opportunité unique</p>
               <h2 className="text-4xl font-bold mb-5" style={{ fontFamily: "var(--app-font-serif)" }}>
-                Vendez vos produits numériques sur XamXam
+                Vendez vos produits numériques sur Teranga
               </h2>
               <p className="text-background/70 mb-8 text-lg leading-relaxed">
                 Vous créez des documents, des ebooks, des designs ou des formations ? Rejoignez notre réseau de vendeurs et atteignez des milliers de clients au Sénégal et en Afrique de l'Ouest.
@@ -481,7 +481,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { icon: Store,      label: "Boutique en ligne",  desc: "Votre vitrine personnelle sur XamXam" },
+                { icon: Store,      label: "Boutique en ligne",  desc: "Votre vitrine personnelle sur Teranga" },
                 { icon: Globe,      label: "Portée nationale",   desc: "Vendez à tout le Sénégal et la diaspora" },
                 { icon: TrendingUp, label: "Revenus passifs",    desc: "Vos produits vendus 24h/24, 7j/7" },
                 { icon: Users,      label: "Communauté",        desc: "Rejoignez 100+ créateurs partenaires" },
