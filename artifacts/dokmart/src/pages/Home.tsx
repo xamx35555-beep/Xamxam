@@ -246,7 +246,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Tout en un seul endroit</p>
           <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>Types de produits numériques</h2>
-          <p className="text-muted-foreground mt-3 text-lg max-w-2xl mx-auto">De l'éducation à la créativité, XamXam couvre tous les besoins numériques des Sénégalais.</p>
+          <p className="text-muted-foreground mt-3 text-lg max-w-2xl mx-auto">De l'éducation à la créativité, Teranga couvre tous les besoins numériques des Sénégalais.</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {PRODUCT_TYPES.map((pt) => (
@@ -372,7 +372,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why XamXam */}
+      {/* Why Teranga */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Pourquoi nous choisir</p>
@@ -586,7 +586,7 @@ export default function Home() {
           </div>
 
           <div className="border-t border-background/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-background/40">
-            <span>© {new Date().getFullYear()} XamXam — La Marketplace Numérique du Sénégal. Tous droits réservés.</span>
+            <span>© {new Date().getFullYear()} Teranga — La Marketplace Numérique du Sénégal. Tous droits réservés.</span>
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-secondary" /> Wave accepté</span>
               <span className="flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-secondary" /> Orange Money</span>
