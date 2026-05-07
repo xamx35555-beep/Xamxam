@@ -61,4 +61,12 @@ router.post("/categories", async (req, res): Promise<void> => {
   res.status(201).json({ ...cat, documentCount: 0, description: cat.description ?? null });
 });
 
+router.delete("/categories/:id", async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id as string, 10);
+  if (isNaN(id)) { res.status(400).json({ error: "ID invalide" }); return; }
+  const [deleted] = await db.delete(categoriesTable).where(eq(categoriesTable.id, id)).returning();
+  if (!deleted) { res.status(404).json({ error: "Catégorie introuvable" }); return; }
+  res.sendStatus(204);
+});
+
 export default router;

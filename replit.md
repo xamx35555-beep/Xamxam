@@ -42,12 +42,12 @@ Marketplace de documents éducatifs sénégalais — annales, fiches de révisio
 
 ## Product
 
-- Catalogue de documents éducatifs par niveau scolaire et matière
-- Achat de documents (annales, fiches, exercices corrigés)
-- Paiement manuel avec preuve de virement (Wave, Orange Money, etc.)
+- Marketplace numérique complète : documents éducatifs, ebooks, templates, musique, logiciels, formations, photos, thèmes web
+- Achat de produits numériques avec paiement Wave / Orange Money / Free Money (preuve de virement)
 - Suivi de commande par email et ID
 - Visionneuse PDF intégrée pour documents achetés
-- Interface admin : gestion documents, catégories, niveaux, commandes
+- Section "Devenir Vendeur" pour les créateurs de contenu sénégalais
+- Interface admin : gestion documents, catégories (supprimables), niveaux, commandes
 
 ## Gotchas
 

@@ -278,6 +278,13 @@ export const CreateLevelBody = zod.object({
 });
 
 /**
+ * @summary Delete a category (admin)
+ */
+export const DeleteCategoryParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
  * @summary Delete a level (admin)
  */
 export const DeleteLevelParams = zod.object({

@@ -11,7 +11,7 @@ import {
 import {
   useGetAdminStats, useListAdminOrders, useListDocuments, useListCategories,
   useListLevels, useCreateDocument, useDeleteDocument, useCreateCategory,
-  useCreateLevel, useDeleteLevel, useGetDocumentFiles, useAddDocumentFile,
+  useCreateLevel, useDeleteLevel, useDeleteCategory, useGetDocumentFiles, useAddDocumentFile,
   useDeleteDocumentFile, getGetAdminStatsQueryKey, getListAdminOrdersQueryKey,
   getListDocumentsQueryKey, getListCategoriesQueryKey, getListLevelsQueryKey,
   getGetDocumentFilesQueryKey,
@@ -484,6 +484,7 @@ export default function Admin() {
   const createDoc = useCreateDocument();
   const deleteDoc = useDeleteDocument();
   const createCat = useCreateCategory();
+  const deleteCat = useDeleteCategory();
   const createLevel = useCreateLevel();
   const deleteLevel = useDeleteLevel();
 
@@ -592,6 +593,17 @@ export default function Admin() {
         onError: (err: unknown) => { const e = err as any; const msg = e?.data?.error ?? e?.message ?? "Erreur lors de la création"; toast({ title: msg.length < 120 ? msg : "Erreur lors de la création", variant: "destructive" }); },
       }
     );
+  };
+
+  const handleDeleteCat = (id: number) => {
+    if (!confirm("Supprimer cette catégorie ? Les documents associés ne seront pas supprimés.")) return;
+    deleteCat.mutate({ id }, {
+      onSuccess: () => {
+        toast({ title: "Catégorie supprimée" });
+        queryClient.invalidateQueries({ queryKey: getListCategoriesQueryKey() });
+      },
+      onError: () => toast({ title: "Erreur lors de la suppression", variant: "destructive" }),
+    });
   };
 
   const handleDeleteLevel = (id: number) => {
@@ -852,9 +864,14 @@ export default function Admin() {
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {categories?.map((c) => (
-                    <div key={c.id} className="bg-card border border-card-border rounded-xl p-4" data-testid={`card-cat-admin-${c.id}`}>
-                      <h3 className="font-semibold">{c.name}</h3>
-                      <p className="text-xs text-muted-foreground mt-0.5">{c.slug} — {c.documentCount} doc{c.documentCount !== 1 ? "s" : ""}</p>
+                    <div key={c.id} className="flex items-center justify-between bg-card border border-card-border rounded-xl px-4 py-3" data-testid={`card-cat-admin-${c.id}`}>
+                      <div className="min-w-0">
+                        <h3 className="font-semibold text-sm">{c.name}</h3>
+                        <p className="text-xs text-muted-foreground mt-0.5">{c.slug} — {c.documentCount} doc{c.documentCount !== 1 ? "s" : ""}</p>
+                      </div>
+                      <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive flex-shrink-0" onClick={() => handleDeleteCat(c.id)} data-testid={`button-delete-cat-${c.id}`}>
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
                     </div>
                   ))}
                 </div>

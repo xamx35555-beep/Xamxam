@@ -318,6 +318,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/Level"
 
+  /categories/{id}:
+    delete:
+      operationId: deleteCategory
+      tags: [categories]
+      summary: Delete a category (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
   /levels/{id}:
     delete:
       operationId: deleteLevel
