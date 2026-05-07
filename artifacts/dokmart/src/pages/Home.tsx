@@ -32,19 +32,19 @@ const PRODUCT_TYPES = [
 ];
 
 const TESTIMONIALS = [
-  { name: "Fatou Diallo",    level: "Terminale S2 — Lycée Lamine Guèye", avatar: "FD", color: "bg-emerald-500", stars: 5, text: "Grâce aux annales de maths Teranga, j'ai eu 16/20 au BAC. Les corrigés sont clairs et bien expliqués. Je recommande à tous mes camarades !" },
+  { name: "Fatou Diallo",    level: "Terminale S2 — Lycée Lamine Guèye", avatar: "FD", color: "bg-emerald-500", stars: 5, text: "Grâce aux annales de maths XamXam, j'ai eu 16/20 au BAC. Les corrigés sont clairs et bien expliqués. Je recommande à tous mes camarades !" },
   { name: "Moussa Sow",      level: "Licence L2 Économie — UCAD",        avatar: "MS", color: "bg-blue-500",    stars: 5, text: "J'ai trouvé tous les examens de ma fac avec les corrigés. Les prix sont très abordables et le paiement Wave est rapide. Super service !" },
-  { name: "Aminata Ndiaye",  level: "3ème — Dakar",                      avatar: "AN", color: "bg-violet-500",  stars: 5, text: "Mon fils a utilisé Teranga pour préparer le BFEM. Il a eu une mention Bien ! Les fiches de révision sont vraiment très bien faites." },
-  { name: "Ibrahima Fall",   level: "Concours ENA",                      avatar: "IF", color: "bg-rose-500",    stars: 5, text: "Les annales des concours de la fonction publique sont introuvables ailleurs. Teranga m'a vraiment aidé à décrocher mon poste. Merci !" },
-  { name: "Aissatou Bâ",    level: "BTS Comptabilité — Thiès",          avatar: "AB", color: "bg-orange-500",  stars: 5, text: "Excellent catalogue ! J'ai commandé 5 documents d'un coup, tout était disponible immédiatement après validation. Service très sérieux." },
-  { name: "Omar Dieng",      level: "CM2 — Saint-Louis",                 avatar: "OD", color: "bg-teal-500",    stars: 5, text: "Mon enfant prépare le CFEE avec les exercices Teranga. Les sujets sont conformes au programme officiel sénégalais. Très satisfait." },
+  { name: "Aminata Ndiaye",  level: "3ème — Dakar",                      avatar: "AN", color: "bg-violet-500",  stars: 5, text: "Mon fils a utilisé XamXam pour préparer le BFEM. Il a eu une mention Bien ! Les fiches de révision sont vraiment très bien faites." },
+  { name: "Ibrahima Fall",   level: "Concours ENA",                      avatar: "IF", color: "bg-rose-500",    stars: 5, text: "Les annales des concours de la fonction publique sont introuvables ailleurs. XamXam m'a vraiment aidé à décrocher mon poste. Merci !" },
+  { name: "Aissatou Bâ",    level: "BTS Comptabilité — Thiès",          avatar: "AB", color: "bg-orange-500",  stars: 5, text: "Excellent catalogue ! J'ai commandé 5 documents d'un coup, tout était disponible immédiatement après validation. Service sérieux." },
+  { name: "Omar Dieng",      level: "CM2 — Saint-Louis",                 avatar: "OD", color: "bg-teal-500",    stars: 5, text: "Mon enfant prépare le CFEE avec les exercices XamXam. Les sujets sont conformes au programme officiel sénégalais. Très satisfait." },
 ];
 
 const WHY_US = [
   { icon: BadgeCheck,    title: "100% Sénégalais",      desc: "Tous les produits sont créés par des Sénégalais pour les Sénégalais. Contenu adapté au contexte local." },
   { icon: ShieldCheck,   title: "Paiement sécurisé",    desc: "Wave, Orange Money et Free Money. Chaque paiement vérifié manuellement pour votre sécurité." },
   { icon: Download,      title: "Téléchargement rapide",desc: "Accès immédiat à vos achats après validation. Téléchargez quand vous voulez, où vous voulez." },
-  { icon: HeartHandshake,title: "Support Teranga",      desc: "Notre équipe répond sur WhatsApp 7j/7 avec la chaleur de la Teranga. Satisfaction garantie." },
+  { icon: HeartHandshake,title: "Support dédié",        desc: "Notre équipe répond sur WhatsApp 7j/7. Satisfaction garantie ou remboursement." },
 ];
 
 function PromoBanner() {
@@ -246,7 +246,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Tout en un seul endroit</p>
           <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>Types de produits numériques</h2>
-          <p className="text-muted-foreground mt-3 text-lg max-w-2xl mx-auto">De l'éducation à la créativité, Teranga couvre tous les besoins numériques des Sénégalais.</p>
+          <p className="text-muted-foreground mt-3 text-lg max-w-2xl mx-auto">De l'éducation à la créativité, XamXam couvre tous les besoins numériques des Sénégalais.</p>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {PRODUCT_TYPES.map((pt) => (
@@ -372,11 +372,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Teranga */}
+      {/* Why XamXam */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Pourquoi nous choisir</p>
-          <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>La différence Teranga</h2>
+          <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>La différence XamXam</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {WHY_US.map((w) => (
@@ -430,7 +430,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Avis vérifiés</p>
           <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>Ce que disent nos clients</h2>
-          <p className="text-muted-foreground mt-3">Plus de 15 000 Sénégalais font confiance à Teranga chaque année.</p>
+          <p className="text-muted-foreground mt-3">Plus de 15 000 Sénégalais font confiance à XamXam chaque année.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {TESTIMONIALS.map((t) => <TestimonialCard key={t.name} t={t} />)}
@@ -452,7 +452,7 @@ export default function Home() {
             <div>
               <p className="text-secondary font-bold text-sm uppercase tracking-wider mb-3">Opportunité unique</p>
               <h2 className="text-4xl font-bold mb-5" style={{ fontFamily: "var(--app-font-serif)" }}>
-                Vendez vos produits numériques sur Teranga
+                Vendez vos produits numériques sur XamXam
               </h2>
               <p className="text-background/70 mb-8 text-lg leading-relaxed">
                 Vous créez des documents, des ebooks, des designs ou des formations ? Rejoignez notre réseau de vendeurs et atteignez des milliers de clients au Sénégal et en Afrique de l'Ouest.
@@ -473,7 +473,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="mailto:vendeurs@teranga.sn">
+              <a href="mailto:vendeurs@xamxam.sn">
                 <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold gap-2">
                   Devenir vendeur <ArrowRight className="w-4 h-4" />
                 </Button>
@@ -481,7 +481,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { icon: Store,      label: "Boutique en ligne",  desc: "Votre vitrine personnelle sur Teranga" },
+                { icon: Store,      label: "Boutique en ligne",  desc: "Votre vitrine personnelle sur XamXam" },
                 { icon: Globe,      label: "Portée nationale",   desc: "Vendez à tout le Sénégal et la diaspora" },
                 { icon: TrendingUp, label: "Revenus passifs",    desc: "Vos produits vendus 24h/24, 7j/7" },
                 { icon: Users,      label: "Communauté",        desc: "Rejoignez 100+ créateurs partenaires" },
@@ -525,7 +525,7 @@ export default function Home() {
                 <div className="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
                   <Store className="w-5 h-5 text-secondary-foreground" />
                 </div>
-                <span className="font-bold text-xl text-background" style={{ fontFamily: "var(--app-font-serif)" }}>Teranga</span>
+                <span className="font-bold text-xl text-background" style={{ fontFamily: "var(--app-font-serif)" }}>XamXam</span>
               </div>
               <p className="text-sm leading-relaxed mb-4">La Marketplace Numérique #1 du Sénégal. Achetez et vendez tous types de produits numériques.</p>
               <div className="flex gap-1 mb-4">
@@ -576,8 +576,8 @@ export default function Home() {
               <h4 className="text-background font-semibold text-sm mb-4">Contact & Support</h4>
               <ul className="space-y-2.5 text-sm">
                 <li><a href="https://wa.me/221770000000" className="hover:text-background transition-colors">WhatsApp : +221 77 000 00 00</a></li>
-                <li><a href="mailto:contact@teranga.sn" className="hover:text-background transition-colors">contact@teranga.sn</a></li>
-                <li><a href="mailto:vendeurs@teranga.sn" className="hover:text-background transition-colors">vendeurs@teranga.sn</a></li>
+                <li><a href="mailto:contact@xamxam.sn" className="hover:text-background transition-colors">contact@xamxam.sn</a></li>
+                <li><a href="mailto:vendeurs@xamxam.sn" className="hover:text-background transition-colors">vendeurs@xamxam.sn</a></li>
                 <li><span>Dakar, Sénégal</span></li>
                 <li><a href="#" className="hover:text-background transition-colors">Politique de confidentialité</a></li>
                 <li><a href="#" className="hover:text-background transition-colors">Conditions d'utilisation</a></li>
@@ -586,7 +586,7 @@ export default function Home() {
           </div>
 
           <div className="border-t border-background/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-background/40">
-            <span>© {new Date().getFullYear()} Teranga — La Marketplace Numérique du Sénégal. Tous droits réservés.</span>
+            <span>© {new Date().getFullYear()} XamXam — La Marketplace Numérique du Sénégal. Tous droits réservés.</span>
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-secondary" /> Wave accepté</span>
               <span className="flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5 text-secondary" /> Orange Money</span>

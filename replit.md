@@ -1,6 +1,6 @@
-# Teranga — Marketplace Numérique du Sénégal
+# XamXam / DokMart
 
-Marketplace numérique #1 du Sénégal — documents éducatifs, ebooks, templates, musique, logiciels, formations, photos et thèmes web, créés par des talents sénégalais.
+Marketplace de documents éducatifs sénégalais — annales, fiches de révision, exercices corrigés du CM2 au Supérieur.
 
 ## Run & Operate
 

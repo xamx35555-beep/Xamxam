@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 interface SavedOrder { id: number; email: string; name: string; createdAt: string; }
 
 function getSavedOrders(): SavedOrder[] {
-  try { return JSON.parse(localStorage.getItem("teranga_orders") ?? "[]"); } catch { return []; }
+  try { return JSON.parse(localStorage.getItem("xamxam_orders") ?? "[]"); } catch { return []; }
 }
 
 const emailSchema = z.object({ email: z.string().email("Email invalide") });

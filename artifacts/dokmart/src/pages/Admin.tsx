@@ -461,7 +461,7 @@ function AddDocumentForm({
 export default function Admin() {
   const [enteredEmail, setEnteredEmail] = useState("");
   const [enteredPassword, setEnteredPassword] = useState("");
-  const [isAuth, setIsAuth] = useState(() => localStorage.getItem("teranga_admin_auth") === "1");
+  const [isAuth, setIsAuth] = useState(() => localStorage.getItem("xamxam_admin_auth") === "1");
   const [tab, setTab] = useState<"dashboard" | "orders" | "documents" | "categories" | "levels">("dashboard");
   const [statusFilter, setStatusFilter] = useState("");
   const [showAddDocForm, setShowAddDocForm] = useState(false);
@@ -493,14 +493,14 @@ export default function Admin() {
 
   const handleAuth = () => {
     if (enteredEmail.trim() === ADMIN_EMAIL && enteredPassword === ADMIN_PASSWORD) {
-      localStorage.setItem("teranga_admin_auth", "1");
+      localStorage.setItem("xamxam_admin_auth", "1");
       setIsAuth(true);
     } else {
       toast({ title: "Email ou mot de passe incorrect", variant: "destructive" });
     }
   };
 
-  const handleLogout = () => { localStorage.removeItem("teranga_admin_auth"); setIsAuth(false); };
+  const handleLogout = () => { localStorage.removeItem("xamxam_admin_auth"); setIsAuth(false); };
 
   const [pendingUploadProgress, setPendingUploadProgress] = useState("");
 
@@ -624,7 +624,7 @@ export default function Admin() {
           <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mx-auto mb-6">
             <BookOpen className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-center mb-1" style={{ fontFamily: "var(--app-font-serif)" }}>Teranga Admin</h1>
+          <h1 className="text-2xl font-bold text-center mb-1" style={{ fontFamily: "var(--app-font-serif)" }}>XamXam Admin</h1>
           <p className="text-center text-muted-foreground text-sm mb-6">Connectez-vous avec vos identifiants</p>
           <div className="space-y-3">
             <Input type="email" placeholder="Email administrateur" value={enteredEmail} onChange={(e) => setEnteredEmail(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAuth()} data-testid="input-admin-email" />
@@ -651,7 +651,7 @@ export default function Admin() {
         <div className="p-5 border-b border-sidebar-border">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-sidebar-primary" />
-            <span className="font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>Teranga Admin</span>
+            <span className="font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>XamXam Admin</span>
           </div>
         </div>
         <nav className="p-3 flex-1 space-y-1">
