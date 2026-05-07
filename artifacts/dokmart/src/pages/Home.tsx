@@ -32,19 +32,19 @@ const PRODUCT_TYPES = [
 ];
 
 const TESTIMONIALS = [
-  { name: "Fatou Diallo",    level: "Terminale S2 — Lycée Lamine Guèye", avatar: "FD", color: "bg-emerald-500", stars: 5, text: "Grâce aux annales de maths XamXam, j'ai eu 16/20 au BAC. Les corrigés sont clairs et bien expliqués. Je recommande à tous mes camarades !" },
+  { name: "Fatou Diallo",    level: "Terminale S2 — Lycée Lamine Guèye", avatar: "FD", color: "bg-emerald-500", stars: 5, text: "Grâce aux annales de maths Teranga, j'ai eu 16/20 au BAC. Les corrigés sont clairs et bien expliqués. Je recommande à tous mes camarades !" },
   { name: "Moussa Sow",      level: "Licence L2 Économie — UCAD",        avatar: "MS", color: "bg-blue-500",    stars: 5, text: "J'ai trouvé tous les examens de ma fac avec les corrigés. Les prix sont très abordables et le paiement Wave est rapide. Super service !" },
-  { name: "Aminata Ndiaye",  level: "3ème — Dakar",                      avatar: "AN", color: "bg-violet-500",  stars: 5, text: "Mon fils a utilisé XamXam pour préparer le BFEM. Il a eu une mention Bien ! Les fiches de révision sont vraiment très bien faites." },
-  { name: "Ibrahima Fall",   level: "Concours ENA",                      avatar: "IF", color: "bg-rose-500",    stars: 5, text: "Les annales des concours de la fonction publique sont introuvables ailleurs. XamXam m'a vraiment aidé à décrocher mon poste. Merci !" },
-  { name: "Aissatou Bâ",    level: "BTS Comptabilité — Thiès",          avatar: "AB", color: "bg-orange-500",  stars: 5, text: "Excellent catalogue ! J'ai commandé 5 documents d'un coup, tout était disponible immédiatement après validation. Service sérieux." },
-  { name: "Omar Dieng",      level: "CM2 — Saint-Louis",                 avatar: "OD", color: "bg-teal-500",    stars: 5, text: "Mon enfant prépare le CFEE avec les exercices XamXam. Les sujets sont conformes au programme officiel sénégalais. Très satisfait." },
+  { name: "Aminata Ndiaye",  level: "3ème — Dakar",                      avatar: "AN", color: "bg-violet-500",  stars: 5, text: "Mon fils a utilisé Teranga pour préparer le BFEM. Il a eu une mention Bien ! Les fiches de révision sont vraiment très bien faites." },
+  { name: "Ibrahima Fall",   level: "Concours ENA",                      avatar: "IF", color: "bg-rose-500",    stars: 5, text: "Les annales des concours de la fonction publique sont introuvables ailleurs. Teranga m'a vraiment aidé à décrocher mon poste. Merci !" },
+  { name: "Aissatou Bâ",    level: "BTS Comptabilité — Thiès",          avatar: "AB", color: "bg-orange-500",  stars: 5, text: "Excellent catalogue ! J'ai commandé 5 documents d'un coup, tout était disponible immédiatement après validation. Service très sérieux." },
+  { name: "Omar Dieng",      level: "CM2 — Saint-Louis",                 avatar: "OD", color: "bg-teal-500",    stars: 5, text: "Mon enfant prépare le CFEE avec les exercices Teranga. Les sujets sont conformes au programme officiel sénégalais. Très satisfait." },
 ];
 
 const WHY_US = [
   { icon: BadgeCheck,    title: "100% Sénégalais",      desc: "Tous les produits sont créés par des Sénégalais pour les Sénégalais. Contenu adapté au contexte local." },
   { icon: ShieldCheck,   title: "Paiement sécurisé",    desc: "Wave, Orange Money et Free Money. Chaque paiement vérifié manuellement pour votre sécurité." },
   { icon: Download,      title: "Téléchargement rapide",desc: "Accès immédiat à vos achats après validation. Téléchargez quand vous voulez, où vous voulez." },
-  { icon: HeartHandshake,title: "Support dédié",        desc: "Notre équipe répond sur WhatsApp 7j/7. Satisfaction garantie ou remboursement." },
+  { icon: HeartHandshake,title: "Support Teranga",      desc: "Notre équipe répond sur WhatsApp 7j/7 avec la chaleur de la Teranga. Satisfaction garantie." },
 ];
 
 function PromoBanner() {

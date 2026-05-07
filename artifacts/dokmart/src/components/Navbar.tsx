@@ -26,7 +26,7 @@ export function Navbar() {
             </div>
             <div>
               <span className="font-bold text-xl text-primary leading-none" style={{ fontFamily: "var(--app-font-serif)" }}>
-                XamXam
+                Teranga
               </span>
               <span className="hidden sm:block text-[9px] text-muted-foreground leading-none tracking-wider uppercase font-medium">
                 Marketplace Numérique
