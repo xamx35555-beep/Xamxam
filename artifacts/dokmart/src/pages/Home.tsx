@@ -376,7 +376,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="text-center mb-12">
           <p className="text-sm text-primary font-bold uppercase tracking-wider mb-2">Pourquoi nous choisir</p>
-          <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>La différence XamXam</h2>
+          <h2 className="text-4xl font-bold" style={{ fontFamily: "var(--app-font-serif)" }}>La différence Teranga</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {WHY_US.map((w) => (
@@ -525,7 +525,7 @@ export default function Home() {
                 <div className="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
                   <Store className="w-5 h-5 text-secondary-foreground" />
                 </div>
-                <span className="font-bold text-xl text-background" style={{ fontFamily: "var(--app-font-serif)" }}>XamXam</span>
+                <span className="font-bold text-xl text-background" style={{ fontFamily: "var(--app-font-serif)" }}>Teranga</span>
               </div>
               <p className="text-sm leading-relaxed mb-4">La Marketplace Numérique #1 du Sénégal. Achetez et vendez tous types de produits numériques.</p>
               <div className="flex gap-1 mb-4">
