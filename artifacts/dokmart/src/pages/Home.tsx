@@ -473,7 +473,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <a href="mailto:vendeurs@xamxam.sn">
+              <a href="mailto:vendeurs@teranga.sn">
                 <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold gap-2">
                   Devenir vendeur <ArrowRight className="w-4 h-4" />
                 </Button>
@@ -576,8 +576,8 @@ export default function Home() {
               <h4 className="text-background font-semibold text-sm mb-4">Contact & Support</h4>
               <ul className="space-y-2.5 text-sm">
                 <li><a href="https://wa.me/221770000000" className="hover:text-background transition-colors">WhatsApp : +221 77 000 00 00</a></li>
-                <li><a href="mailto:contact@xamxam.sn" className="hover:text-background transition-colors">contact@xamxam.sn</a></li>
-                <li><a href="mailto:vendeurs@xamxam.sn" className="hover:text-background transition-colors">vendeurs@xamxam.sn</a></li>
+                <li><a href="mailto:contact@teranga.sn" className="hover:text-background transition-colors">contact@teranga.sn</a></li>
+                <li><a href="mailto:vendeurs@teranga.sn" className="hover:text-background transition-colors">vendeurs@teranga.sn</a></li>
                 <li><span>Dakar, Sénégal</span></li>
                 <li><a href="#" className="hover:text-background transition-colors">Politique de confidentialité</a></li>
                 <li><a href="#" className="hover:text-background transition-colors">Conditions d'utilisation</a></li>

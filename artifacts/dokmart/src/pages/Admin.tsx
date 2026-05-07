@@ -461,7 +461,7 @@ function AddDocumentForm({
 export default function Admin() {
   const [enteredEmail, setEnteredEmail] = useState("");
   const [enteredPassword, setEnteredPassword] = useState("");
-  const [isAuth, setIsAuth] = useState(() => localStorage.getItem("xamxam_admin_auth") === "1");
+  const [isAuth, setIsAuth] = useState(() => localStorage.getItem("teranga_admin_auth") === "1");
   const [tab, setTab] = useState<"dashboard" | "orders" | "documents" | "categories" | "levels">("dashboard");
   const [statusFilter, setStatusFilter] = useState("");
   const [showAddDocForm, setShowAddDocForm] = useState(false);
@@ -493,14 +493,14 @@ export default function Admin() {
 
   const handleAuth = () => {
     if (enteredEmail.trim() === ADMIN_EMAIL && enteredPassword === ADMIN_PASSWORD) {
-      localStorage.setItem("xamxam_admin_auth", "1");
+      localStorage.setItem("teranga_admin_auth", "1");
       setIsAuth(true);
     } else {
       toast({ title: "Email ou mot de passe incorrect", variant: "destructive" });
     }
   };
 
-  const handleLogout = () => { localStorage.removeItem("xamxam_admin_auth"); setIsAuth(false); };
+  const handleLogout = () => { localStorage.removeItem("teranga_admin_auth"); setIsAuth(false); };
 
   const [pendingUploadProgress, setPendingUploadProgress] = useState("");
 

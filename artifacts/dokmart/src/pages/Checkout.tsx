@@ -66,9 +66,9 @@ export default function Checkout() {
           clearCart();
           // Sauvegarde en localStorage pour retrouver la commande sans re-saisir
           try {
-            const saved = JSON.parse(localStorage.getItem("xamxam_orders") ?? "[]");
+            const saved = JSON.parse(localStorage.getItem("teranga_orders") ?? "[]");
             saved.unshift({ id: order.id, email: data.customerEmail, name: data.customerName, createdAt: new Date().toISOString() });
-            localStorage.setItem("xamxam_orders", JSON.stringify(saved.slice(0, 10)));
+            localStorage.setItem("teranga_orders", JSON.stringify(saved.slice(0, 10)));
           } catch {}
         },
         onError: () => {
